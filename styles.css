@@ -114,10 +114,12 @@ h2 { font-size: clamp(4rem, 7vw, 6.7rem); }
 .amount-button span, .amount-button strong { display: block; font-size: clamp(2.6rem, 4vw, 4rem); line-height: .82; }
 .donation-card > p { min-height: 72px; margin: .6rem 1.6rem 1rem; font-family: "Barlow Condensed", sans-serif; font-size: 1.15rem; line-height: 1; }
 .donation-card:nth-child(3) > p { color: #fff200; }
-.donation-card label { display: flex; gap: 14px; align-items: flex-start; margin: 0 1.6rem; font-family: "Barlow Condensed", sans-serif; letter-spacing: .08em; cursor: pointer; }
-.donation-card input { appearance: none; width: 26px; height: 26px; margin: 3px 0 0; border: 2px solid white; flex: 0 0 auto; }
-.donation-card input:checked { background: linear-gradient(135deg, transparent 40%, var(--yellow) 40% 55%, transparent 55%), linear-gradient(45deg, transparent 43%, var(--yellow) 43% 57%, transparent 57%); }
-.donation-card b { display: block; text-transform: uppercase; }
+.donation-card__hint { display: block; margin: 0 1.6rem; color: var(--white); font-family: "Barlow Condensed", sans-serif; font-size: .95rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.paypal-checkout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(320px, 1.2fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.paypal-checkout__copy h3 { margin: 0; color: var(--white); font-family: "Barlow Condensed", sans-serif; font-size: clamp(2.4rem, 4vw, 4rem); line-height: .95; text-transform: uppercase; }
+.paypal-checkout__copy > p:last-child { color: var(--yellow); }
+.paypal-checkout__button { min-height: 150px; padding: 28px; border-radius: 24px; background: var(--white); color: var(--ink); }
+.paypal-checkout__button > p { margin: 1rem 0 0; color: #a00000; font-size: .95rem; }
 .join-bar { padding: 40px 0; background: var(--yellow); color: var(--ink); }
 .join-bar__inner { display: grid; grid-template-columns: 330px 1fr; align-items: center; gap: 4rem; }
 .join-button { padding: 22px 40px; border-radius: 34px; background: var(--coral); font-family: "Barlow Condensed", sans-serif; font-size: 3.6rem; font-weight: 800; line-height: 1; text-decoration: none; text-transform: uppercase; transition: transform .2s ease; }
@@ -149,12 +151,6 @@ h2 { font-size: clamp(4rem, 7vw, 6.7rem); }
 .site-footer p { opacity: .8; }
 .site-footer > a { text-decoration-color: var(--coral); }
 
-.donation-toast { position: fixed; right: 24px; bottom: 24px; z-index: 50; width: min(390px, calc(100% - 48px)); padding: 24px 48px 24px 24px; border-left: 8px solid var(--yellow); color: white; background: var(--navy); box-shadow: 0 18px 50px rgba(0,0,0,.3); }
-.donation-toast strong, .donation-toast span, .donation-toast small { display: block; }
-.donation-toast span { margin-top: .35rem; color: var(--coral); }
-.donation-toast small { margin-top: .6rem; opacity: .7; }
-.donation-toast button { position: absolute; top: 7px; right: 11px; border: 0; color: white; background: transparent; font-size: 1.8rem; cursor: pointer; }
-
 @media (max-width: 920px) {
   .site-header { align-items: center; }
   .brand { transform: scale(.78); transform-origin: left center; }
@@ -173,6 +169,7 @@ h2 { font-size: clamp(4rem, 7vw, 6.7rem); }
   .impact article { padding: 1.2rem 0; }
   .donation-card { min-height: auto; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.16); }
   .donation-card > p { min-height: 0; }
+  .paypal-checkout { grid-template-columns: 1fr; }
   .donate { background-size: auto 480px; }
   .approach-map { margin-inline: auto; }
   .site-footer__inner { grid-template-columns: 180px 1fr; }

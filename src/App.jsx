@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const navItems = [
   ['#donate', 'Help make a school safer'],
@@ -21,24 +21,73 @@ function Navigation({ className, label, onNavigate }) {
 }
 
 function DonationCard({ amount, description, onSelect }) {
-  const [monthly, setMonthly] = useState(false);
   return (
     <article className="donation-card">
-      <button className="amount-button" type="button" onClick={() => onSelect({ amount, monthly })}>
+      <button className="amount-button" type="button" onClick={() => onSelect(amount)}>
         <span>Donate</span><strong>${amount}+</strong>
       </button>
       <p>{description}</p>
-      <label>
-        <input type="checkbox" checked={monthly} onChange={(event) => setMonthly(event.target.checked)} />
-        <span><b>Monthly</b>Help keep support available when the next child needs it.</span>
-      </label>
+      <span className="donation-card__hint">Continue securely with PayPal</span>
     </article>
+  );
+}
+
+function PayPalHostedButton({ selectedAmount }) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const container = document.getElementById('paypal-container-DDBAX4ASJ84UW');
+
+    if (!container || container.dataset.paypalRendered === 'true') return;
+    if (!window.paypal?.HostedButtons) {
+      setFailed(true);
+      return;
+    }
+
+    const handleFailure = () => {
+      container.dataset.paypalRendered = 'false';
+      setFailed(true);
+    };
+
+    container.dataset.paypalRendered = 'true';
+    try {
+      Promise.resolve(
+        window.paypal.HostedButtons({ hostedButtonId: 'DDBAX4ASJ84UW' }).render('#paypal-container-DDBAX4ASJ84UW'),
+      ).catch(handleFailure);
+    } catch {
+      handleFailure();
+    }
+  }, []);
+
+  return (
+    <div className="paypal-checkout container" id="paypal-donate">
+      <div className="paypal-checkout__copy">
+        <p className="eyebrow eyebrow--yellow">Secure checkout</p>
+        <h3>Complete your donation with PayPal</h3>
+        <p>
+          {selectedAmount
+            ? `$${selectedAmount}+ is your giving guide. Please confirm the final amount in the PayPal form.`
+            : 'Choose or enter your donation amount in the PayPal form.'}
+        </p>
+      </div>
+      <div className="paypal-checkout__button">
+        <div id="paypal-container-DDBAX4ASJ84UW" />
+        {failed && <p role="alert">PayPal could not load. Please refresh the page or try again later.</p>}
+      </div>
+    </div>
   );
 }
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selection, setSelection] = useState(null);
+
+  const selectDonation = (amount) => {
+    setSelection(amount);
+    window.requestAnimationFrame(() => {
+      document.getElementById('paypal-donate')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  };
 
   return (
     <>
@@ -106,8 +155,9 @@ function App() {
           </div>
           <div className="donation-panel">
             <div className="donation-grid" role="group" aria-label="Choose a donation amount">
-              {donationOptions.map((option) => <DonationCard key={option.amount} {...option} onSelect={setSelection} />)}
+              {donationOptions.map((option) => <DonationCard key={option.amount} {...option} onSelect={selectDonation} />)}
             </div>
+            <PayPalHostedButton selectedAmount={selection} />
           </div>
           <div className="join-bar">
             <div className="container join-bar__inner">
@@ -142,14 +192,6 @@ function App() {
         </div>
       </footer>
 
-      {selection && (
-        <div className="donation-toast" role="status" aria-live="polite">
-          <button type="button" aria-label="Close" onClick={() => setSelection(null)}>×</button>
-          <strong>Thank you for choosing to help.</strong>
-          <span className="donation-toast__text">${selection.amount}{selection.monthly ? ' monthly' : ''} donation selected.</span>
-          <small>PayPal integration will be connected here later. No payment is processed yet.</small>
-        </div>
-      )}
     </>
   );
 }

@@ -1,14 +1,11 @@
-# Future PayPal integration
+# PayPal Hosted Button integration
 
-No payment code is enabled yet. The donation cards currently collect only the chosen amount and monthly preference in React state.
+The donation section renders PayPal Hosted Button `DDBAX4ASJ84UW` through the official PayPal JavaScript SDK. The SDK is loaded once in `index.html`; `PayPalHostedButton` in `src/App.jsx` renders the checkout.
 
-When the PayPal flow is defined, use this boundary:
+The three donation cards are giving guides. They scroll visitors to the PayPal form, where the visitor must confirm the final amount. Payment configuration, receipts and transaction handling belong to the Hosted Button in the PayPal Business account.
 
-1. The React client requests an order from `POST /api/paypal/orders`.
-2. Fastify validates the allowed amount and currency server-side.
-3. Fastify requests an access token with `PAYPAL_CLIENT_ID` and `PAYPAL_CLIENT_SECRET` stored only as server environment variables.
-4. The client approves the order in PayPal's hosted UI.
-5. Fastify captures the approved order at `POST /api/paypal/orders/:id/capture` and verifies the returned status.
-6. Webhook events are verified with the PayPal webhook ID before any donation record is trusted.
+This integration intentionally has no client secret and no server-side capture endpoint: PayPal owns the hosted checkout. The client ID and hosted button ID are public identifiers supplied by PayPal.
 
-Before enabling PayPal, update the Content Security Policy in `server/index.mjs` only with the exact PayPal domains required by the selected SDK flow. Never place the PayPal client secret in `VITE_*` variables or any browser bundle.
+The Fastify Content Security Policy allows PayPal scripts, frames, images, styles and network requests. Cross-origin popups are also permitted for checkout.
+
+Before changing donation amounts, recurring options or settlement currency, edit the saved button in PayPal and paste the replacement client ID or hosted button ID into the site if PayPal generates new values. Test a small real donation after deployment and verify it appears in the intended PayPal account before announcing the page.

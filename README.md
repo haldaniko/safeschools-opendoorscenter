@@ -31,12 +31,12 @@ corepack pnpm start
 ```
 
 An external Nginx example is available at `deploy/nginx-site.conf.example`.
-The planned server-side payment boundary is documented in `docs/paypal-integration.md`.
+The active PayPal Hosted Button integration is documented in `docs/paypal-integration.md`.
 
-## Security and future PayPal integration
+## Security and PayPal integration
 
 - Fastify adds CSP, anti-framing, MIME-sniffing protection and a strict referrer policy.
 - The runtime container uses a non-root user and `no-new-privileges`.
 - The published port listens on `127.0.0.1` so the external Nginx remains the public entry point.
-- Donation selection is UI-only. No payment is processed.
-- A future PayPal integration should create and capture orders server-side under `/api/paypal/*`; client secrets must never be placed in the React bundle.
+- Donations are processed in PayPal's hosted checkout; no PayPal client secret is stored by this application.
+- The Content Security Policy permits only the PayPal resource types required by the hosted button flow.
