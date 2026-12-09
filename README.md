@@ -1,23 +1,42 @@
-# Safe at School landing page
+# Safe at School
 
-Responsive one-page website reconstructed from the supplied Canva PNG export.
+React landing page served by a security-hardened Fastify server. It is designed to sit behind an external Nginx reverse proxy.
 
-## Run with Docker
-
-```bash
-docker compose up --build
-```
-
-Open <http://localhost:8080>.
-
-Stop it with:
+## Docker
 
 ```bash
-docker compose down
+docker compose up --build -d
 ```
 
-## Notes
+The service binds to loopback only at <http://127.0.0.1:3000>. Set another host port when needed:
 
-- The donation controls currently demonstrate amount and monthly selection only.
-- Connect the amount buttons to the chosen payment provider before production use.
-- The “Join us” button opens an email draft to `info@opendoorscenter.eu`.
+```bash
+HOST_PORT=8080 docker compose up --build -d
+```
+
+External Nginx can proxy to `http://127.0.0.1:3000`.
+
+## Local development
+
+```bash
+corepack pnpm install
+corepack pnpm run dev
+```
+
+Production verification:
+
+```bash
+corepack pnpm run build
+corepack pnpm start
+```
+
+An external Nginx example is available at `deploy/nginx-site.conf.example`.
+The planned server-side payment boundary is documented in `docs/paypal-integration.md`.
+
+## Security and future PayPal integration
+
+- Fastify adds CSP, anti-framing, MIME-sniffing protection and a strict referrer policy.
+- The runtime container uses a non-root user and `no-new-privileges`.
+- The published port listens on `127.0.0.1` so the external Nginx remains the public entry point.
+- Donation selection is UI-only. No payment is processed.
+- A future PayPal integration should create and capture orders server-side under `/api/paypal/*`; client secrets must never be placed in the React bundle.

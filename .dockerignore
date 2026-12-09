@@ -1,4 +1,7 @@
 .git
 .gitignore
 README.md
+node_modules
+dist
+npm-debug.log*
 assets/reference

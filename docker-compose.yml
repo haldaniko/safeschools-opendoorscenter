@@ -1,6 +1,11 @@
 services:
   website:
     build: .
+    environment:
+      APP_PORT: 3000
+      TRUST_PROXY: "true"
     ports:
-      - "8080:80"
+      - "127.0.0.1:${HOST_PORT:-3000}:3000"
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
