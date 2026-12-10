@@ -19,21 +19,19 @@ const app = Fastify({
 
 await app.register(helmet, {
   global: true,
-  crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
       baseUri: ["'self'"],
-      childSrc: ["'self'", 'https://*.paypal.com', 'https://*.paypalobjects.com'],
-      connectSrc: ["'self'", 'https://*.paypal.com', 'https://*.paypalobjects.com'],
-      fontSrc: ["'self'", 'https://fonts.gstatic.com', 'https://*.paypalobjects.com', 'data:'],
-      formAction: ["'self'", 'https://*.paypal.com'],
+      connectSrc: ["'self'"],
+      fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+      formAction: ["'self'"],
       frameAncestors: ["'none'"],
-      frameSrc: ["'self'", 'https://*.paypal.com', 'https://*.paypalobjects.com'],
-      imgSrc: ["'self'", 'data:', 'https://*.paypal.com', 'https://*.paypalobjects.com'],
+      frameSrc: ["'none'"],
+      imgSrc: ["'self'", 'data:', 'https://network.unitedvision.fi'],
       objectSrc: ["'none'"],
-      scriptSrc: ["'self'", "'unsafe-inline'", 'https://*.paypal.com', 'https://*.paypalobjects.com'],
-      styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://*.paypal.com', 'https://*.paypalobjects.com'],
+      scriptSrc: ["'self'"],
+      styleSrc: ["'self'", 'https://fonts.googleapis.com'],
       upgradeInsecureRequests: [],
     },
   },
@@ -42,7 +40,7 @@ await app.register(helmet, {
 });
 
 app.addHook('onRequest', async (_request, reply) => {
-  reply.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(self "https://www.paypal.com")');
+  reply.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
 });
 
 app.addHook('onSend', async (request, reply, payload) => {

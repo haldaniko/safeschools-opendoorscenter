@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+
+const paypalDonationUrl = 'https://www.paypal.com/ncp/payment/DDBAX4ASJ84UW';
 
 const navItems = [
   ['#donate', 'Help make a school safer'],
@@ -20,74 +22,35 @@ function Navigation({ className, label, onNavigate }) {
   );
 }
 
-function DonationCard({ amount, description, onSelect }) {
+function DonationCard({ amount, description }) {
+  const [monthly, setMonthly] = useState(false);
+
   return (
     <article className="donation-card">
-      <button className="amount-button" type="button" onClick={() => onSelect(amount)}>
+      <a
+        className="amount-button"
+        href={paypalDonationUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Donate $${amount} or more${monthly ? ' monthly' : ''} with PayPal`}
+      >
         <span>Donate</span><strong>${amount}+</strong>
-      </button>
+      </a>
       <p>{description}</p>
-      <span className="donation-card__hint">Continue securely with PayPal</span>
+      <label>
+        <input type="checkbox" checked={monthly} onChange={(event) => setMonthly(event.target.checked)} />
+        <span>
+          <b>Monthly</b>
+          Help keep support available when the next child needs it.
+          <small>Confirm monthly giving in PayPal.</small>
+        </span>
+      </label>
     </article>
-  );
-}
-
-function PayPalHostedButton({ selectedAmount }) {
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    const container = document.getElementById('paypal-container-DDBAX4ASJ84UW');
-
-    if (!container || container.dataset.paypalRendered === 'true') return;
-    if (!window.paypal?.HostedButtons) {
-      setFailed(true);
-      return;
-    }
-
-    const handleFailure = () => {
-      container.dataset.paypalRendered = 'false';
-      setFailed(true);
-    };
-
-    container.dataset.paypalRendered = 'true';
-    try {
-      Promise.resolve(
-        window.paypal.HostedButtons({ hostedButtonId: 'DDBAX4ASJ84UW' }).render('#paypal-container-DDBAX4ASJ84UW'),
-      ).catch(handleFailure);
-    } catch {
-      handleFailure();
-    }
-  }, []);
-
-  return (
-    <div className="paypal-checkout container" id="paypal-donate">
-      <div className="paypal-checkout__copy">
-        <p className="eyebrow eyebrow--yellow">Secure checkout</p>
-        <h3>Complete your donation with PayPal</h3>
-        <p>
-          {selectedAmount
-            ? `$${selectedAmount}+ is your giving guide. Please confirm the final amount in the PayPal form.`
-            : 'Choose or enter your donation amount in the PayPal form.'}
-        </p>
-      </div>
-      <div className="paypal-checkout__button">
-        <div id="paypal-container-DDBAX4ASJ84UW" />
-        {failed && <p role="alert">PayPal could not load. Please refresh the page or try again later.</p>}
-      </div>
-    </div>
   );
 }
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [selection, setSelection] = useState(null);
-
-  const selectDonation = (amount) => {
-    setSelection(amount);
-    window.requestAnimationFrame(() => {
-      document.getElementById('paypal-donate')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-  };
 
   return (
     <>
@@ -115,8 +78,7 @@ function App() {
             <aside className="hero__action" aria-label="Donation call to action">
               <p>Support a tested anti-bullying approach developed through FSCOD’s direct work with children, families and schools in Bulgaria.</p>
               <div className="donation-icon" aria-hidden="true">
-                <span>○</span><span>○</span><span>○</span>
-                <svg viewBox="0 0 90 76"><path d="M11 24 45 10l34 14v38L45 75 11 62Z" /><path d="m11 24 34 14 34-14M45 38v37M27 16l34 14" /><path d="M28 48c0-9 13-10 17-2 4-8 17-7 17 2 0 8-17 17-17 17S28 56 28 48Z" /></svg>
+                <img src="/assets/hand-heart.svg" alt="" />
               </div>
               <a className="text-cta" href="#donate">Donate today</a>
             </aside>
@@ -155,13 +117,12 @@ function App() {
           </div>
           <div className="donation-panel">
             <div className="donation-grid" role="group" aria-label="Choose a donation amount">
-              {donationOptions.map((option) => <DonationCard key={option.amount} {...option} onSelect={selectDonation} />)}
+              {donationOptions.map((option) => <DonationCard key={option.amount} {...option} />)}
             </div>
-            <PayPalHostedButton selectedAmount={selection} />
           </div>
           <div className="join-bar">
             <div className="container join-bar__inner">
-              <a className="join-button" href="mailto:info@opendoorscenter.eu?subject=Safe%20at%20School%20support">Join us</a>
+              <a className="join-button" href={paypalDonationUrl} target="_blank" rel="noopener noreferrer">Join us</a>
               <p>Become part / ambassador / activist</p>
             </div>
           </div>
@@ -176,9 +137,7 @@ function App() {
               <p>We build our interventions around the roles and responsibilities that students, parents, teachers, and the school environment play in the cycle of bullying behavior.</p>
             </div>
             <div className="approach-map" aria-label="School, students, parents and teachers working together">
-              <div className="role role--school">School</div><div className="role role--students">Students</div><div className="role role--teachers">Teachers</div><div className="role role--parents">Parents</div>
-              <div className="approach-map__center" aria-hidden="true"><svg viewBox="0 0 160 130"><rect x="12" y="18" width="136" height="94" rx="8" /><circle cx="59" cy="49" r="11" /><path d="m24 98 37-34 25 21 17-17 35 30Z" /></svg></div>
-              <span className="flow flow--top">→</span><span className="flow flow--right">↓</span><span className="flow flow--bottom">←</span><span className="flow flow--left">↑</span>
+              <img className="approach-map__art" src="/assets/anti-bullying-community-cycle.png" alt="School, students, parents and teachers connected around a school community" />
             </div>
           </div>
         </section>
@@ -188,7 +147,24 @@ function App() {
         <div className="container site-footer__inner">
           <a className="footer-logo" href="#top" aria-label="Back to top"><img src="/assets/safe-at-school-logo-white.svg" alt="Open Doors to Safe Schools" /></a>
           <p>Every child deserves a school where they can belong.</p>
-          <a href="mailto:info@opendoorscenter.eu">info@opendoorscenter.eu</a>
+          <div className="footer-contact">
+            <a href="mailto:info@opendoorscenter.eu">info@opendoorscenter.eu</a>
+            <a
+              className="vision-network-badge"
+              href="https://network.unitedvision.fi/foundation-situational-center-open-doors"
+              title="See what Vision Network verified"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="https://network.unitedvision.fi/assets/img/verified-on-vision-network.svg"
+                width="220"
+                height="56"
+                alt="Verified organisation on Vision Network"
+                loading="lazy"
+              />
+            </a>
+          </div>
         </div>
       </footer>
 

@@ -77,13 +77,13 @@ h2 { font-size: clamp(4rem, 7vw, 6.7rem); }
 .hero__copy { max-width: 680px; }
 .hero__copy p { max-width: 610px; margin: 1.25rem 0 0; font-family: "Barlow Condensed", sans-serif; font-size: 1.22rem; letter-spacing: .08em; }
 .hero__copy .hero__lead { font-weight: 700; text-transform: uppercase; }
-.hero__action { display: grid; justify-items: center; max-width: 360px; color: var(--coral); text-align: center; }
-.hero__action p { font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-.donation-icon { display: grid; justify-items: center; margin: .4rem 0; }
-.donation-icon span { height: 16px; font-weight: 700; }
-.donation-icon svg { width: 74px; margin-top: 4px; fill: none; stroke: var(--white); stroke-width: 2; }
-.text-cta { font-family: "Barlow Condensed", sans-serif; font-size: 2.4rem; font-weight: 700; text-decoration: none; }
-.text-cta:hover { color: var(--yellow); }
+.hero__action { align-self: start; display: grid; justify-items: center; width: 100%; max-width: 420px; margin-top: clamp(3.5rem, 7vw, 6.5rem); color: var(--coral); text-align: center; }
+.hero__action p { max-width: 400px; margin: 0; font-family: "Barlow Condensed", sans-serif; font-size: 1.08rem; font-weight: 700; line-height: 1.35; letter-spacing: .13em; text-transform: uppercase; }
+.donation-icon { margin: 1.35rem 0 .8rem; }
+.donation-icon img { width: 96px; height: 96px; }
+.text-cta { display: inline-flex; align-items: center; gap: .55rem; font-family: "Barlow Condensed", sans-serif; font-size: 2.4rem; font-weight: 700; line-height: 1; text-decoration: none; transition: color .18s ease, transform .18s ease; }
+.text-cta::after { content: "↗"; font-size: .68em; }
+.text-cta:hover, .text-cta:focus-visible { color: var(--yellow); transform: translateY(-2px); }
 
 .why__grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(3rem, 8vw, 7rem); }
 .why.section { padding-top: 1.5rem; }
@@ -109,17 +109,17 @@ h2 { font-size: clamp(4rem, 7vw, 6.7rem); }
 .donation-card:nth-child(2) { background: #7f7f7f; }
 .donation-card:nth-child(3) { background: #595959; }
 .donation-card:last-child { border-right: 0; }
-.amount-button { width: 100%; min-height: 145px; padding: 12px 34px; border: 0; border-radius: 34px; color: white; background: var(--coral); font-family: "Barlow Condensed", sans-serif; text-align: left; text-transform: uppercase; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+.amount-button { display: grid; align-content: center; width: 100%; min-height: 145px; padding: 12px 34px; border: 0; border-radius: 34px; color: white; background: var(--coral); font-family: "Barlow Condensed", sans-serif; text-align: left; text-decoration: none; text-transform: uppercase; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
 .amount-button:hover, .amount-button:focus-visible { transform: translateY(-5px); box-shadow: 0 12px 0 rgba(23,23,63,.28); }
 .amount-button span, .amount-button strong { display: block; font-size: clamp(2.6rem, 4vw, 4rem); line-height: .82; }
 .donation-card > p { min-height: 72px; margin: .6rem 1.6rem 1rem; font-family: "Barlow Condensed", sans-serif; font-size: 1.15rem; line-height: 1; }
 .donation-card:nth-child(3) > p { color: #fff200; }
-.donation-card__hint { display: block; margin: 0 1.6rem; color: var(--white); font-family: "Barlow Condensed", sans-serif; font-size: .95rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.paypal-checkout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(320px, 1.2fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
-.paypal-checkout__copy h3 { margin: 0; color: var(--white); font-family: "Barlow Condensed", sans-serif; font-size: clamp(2.4rem, 4vw, 4rem); line-height: .95; text-transform: uppercase; }
-.paypal-checkout__copy > p:last-child { color: var(--yellow); }
-.paypal-checkout__button { min-height: 150px; padding: 28px; border-radius: 24px; background: var(--white); color: var(--ink); }
-.paypal-checkout__button > p { margin: 1rem 0 0; color: #a00000; font-size: .95rem; }
+.donation-card label { display: flex; gap: 14px; align-items: flex-start; margin: 0 1.6rem; font-family: "Barlow Condensed", sans-serif; letter-spacing: .08em; cursor: pointer; }
+.donation-card input { appearance: none; width: 26px; height: 26px; margin: 3px 0 0; border: 2px solid white; flex: 0 0 auto; }
+.donation-card input:checked { background: linear-gradient(135deg, transparent 40%, var(--yellow) 40% 55%, transparent 55%), linear-gradient(45deg, transparent 43%, var(--yellow) 43% 57%, transparent 57%); }
+.donation-card b, .donation-card small { display: block; }
+.donation-card b { text-transform: uppercase; }
+.donation-card small { margin-top: .25rem; opacity: .72; letter-spacing: .04em; }
 .join-bar { padding: 40px 0; background: var(--yellow); color: var(--ink); }
 .join-bar__inner { display: grid; grid-template-columns: 330px 1fr; align-items: center; gap: 4rem; }
 .join-button { padding: 22px 40px; border-radius: 34px; background: var(--coral); font-family: "Barlow Condensed", sans-serif; font-size: 3.6rem; font-weight: 800; line-height: 1; text-decoration: none; text-transform: uppercase; transition: transform .2s ease; }
@@ -130,19 +130,8 @@ h2 { font-size: clamp(4rem, 7vw, 6.7rem); }
 .approach__grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 5rem; }
 .approach__copy p:last-child { max-width: 490px; }
 .approach__copy h2 { margin-bottom: 2.2rem; }
-.approach-map { position: relative; display: grid; grid-template: repeat(2, 220px) / repeat(2, minmax(180px, 1fr)); gap: 74px 64px; max-width: 640px; margin-left: auto; }
-.role { display: grid; place-items: start center; padding-top: 40px; border-radius: 24px; color: var(--ink); font-family: "Barlow Condensed", sans-serif; font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 800; text-transform: uppercase; }
-.role--school { background: #ff686e; }
-.role--students { background: #ffcd36; }
-.role--teachers { align-items: end; padding: 0 0 38px; background: #e5e5e5; }
-.role--parents { align-items: end; padding: 0 0 38px; background: #5d7ed2; }
-.approach-map__center { position: absolute; top: 50%; left: 50%; z-index: 3; width: 210px; height: 180px; padding: 16px; border: 18px solid var(--navy); border-radius: 15px; background: #b7e9f2; transform: translate(-50%, -50%); box-shadow: 14px 14px 0 rgba(0,0,0,.12); }
-.approach-map__center svg { width: 100%; height: 100%; fill: var(--yellow); stroke: var(--navy); stroke-width: 5; }
-.flow { position: absolute; z-index: 4; color: var(--coral); font-size: 5rem; font-weight: 900; line-height: 1; }
-.flow--top { top: 36%; left: 50%; transform: translate(-50%, -50%); }
-.flow--right { top: 50%; right: 24%; transform: translate(50%, -50%); color: var(--yellow); }
-.flow--bottom { bottom: 36%; left: 50%; transform: translate(-50%, 50%); color: #5d7ed2; }
-.flow--left { top: 50%; left: 24%; transform: translate(-50%, -50%); color: #e5e5e5; }
+.approach-map { position: relative; width: min(640px, 100%); aspect-ratio: 1; margin-left: auto; }
+.approach-map__art { width: 100%; height: 100%; object-fit: contain; }
 
 .site-footer { padding: 3.2rem 0; border-top: 1px solid rgba(255,255,255,.15); background: #101031; }
 .site-footer__inner { display: grid; grid-template-columns: 220px 1fr auto; align-items: center; gap: 2rem; }
@@ -150,6 +139,9 @@ h2 { font-size: clamp(4rem, 7vw, 6.7rem); }
 .footer-logo img { display: block; width: 100%; height: auto; }
 .site-footer p { opacity: .8; }
 .site-footer > a { text-decoration-color: var(--coral); }
+.footer-contact { display: grid; justify-items: start; gap: 1rem; }
+.vision-network-badge { display: block; width: 220px; max-width: 100%; }
+.vision-network-badge img { width: 100%; height: auto; }
 
 @media (max-width: 920px) {
   .site-header { align-items: center; }
@@ -162,18 +154,16 @@ h2 { font-size: clamp(4rem, 7vw, 6.7rem); }
   .section-nav { display: none; }
   .hero { padding-top: 190px; }
   .hero__content, .why__grid, .approach__grid { grid-template-columns: 1fr; }
-  .hero__action { justify-self: start; justify-items: start; text-align: left; }
-  .donation-icon { display: none; }
+  .hero__action { justify-self: start; justify-items: start; max-width: 480px; margin-top: 2.5rem; text-align: left; }
   .why__image { max-height: 620px; }
   .impact__grid, .donation-grid { grid-template-columns: 1fr; }
   .impact article { padding: 1.2rem 0; }
   .donation-card { min-height: auto; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.16); }
   .donation-card > p { min-height: 0; }
-  .paypal-checkout { grid-template-columns: 1fr; }
   .donate { background-size: auto 480px; }
   .approach-map { margin-inline: auto; }
   .site-footer__inner { grid-template-columns: 180px 1fr; }
-  .site-footer__inner > a:last-child { grid-column: 2; }
+  .footer-contact { grid-column: 2; justify-items: start; }
 }
 
 @media (max-width: 620px) {
@@ -196,15 +186,9 @@ h2 { font-size: clamp(4rem, 7vw, 6.7rem); }
   .join-button { font-size: 3rem; text-align: center; }
   .approach { min-height: auto; }
   .approach__grid { gap: 4rem; }
-  .approach-map { grid-template: repeat(2, 150px) / repeat(2, minmax(125px, 1fr)); gap: 54px 24px; width: 100%; }
-  .role { padding-top: 28px; border-radius: 16px; font-size: 1.75rem; }
-  .role--teachers, .role--parents { padding-bottom: 24px; }
-  .approach-map__center { width: 150px; height: 130px; border-width: 12px; }
-  .flow { font-size: 3.8rem; }
-  .flow--right { right: 19%; }
-  .flow--left { left: 19%; }
+  .approach-map { width: 100%; }
   .site-footer__inner { grid-template-columns: 1fr; }
-  .site-footer__inner > a:last-child { grid-column: 1; }
+  .footer-contact { grid-column: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

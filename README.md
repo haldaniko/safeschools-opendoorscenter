@@ -31,12 +31,12 @@ corepack pnpm start
 ```
 
 An external Nginx example is available at `deploy/nginx-site.conf.example`.
-The active PayPal Hosted Button integration is documented in `docs/paypal-integration.md`.
+The active PayPal hosted donation link is documented in `docs/paypal-integration.md`.
 
 ## Security and PayPal integration
 
 - Fastify adds CSP, anti-framing, MIME-sniffing protection and a strict referrer policy.
 - The runtime container uses a non-root user and `no-new-privileges`.
 - The published port listens on `127.0.0.1` so the external Nginx remains the public entry point.
-- Donations are processed in PayPal's hosted checkout; no PayPal client secret is stored by this application.
-- The Content Security Policy permits only the PayPal resource types required by the hosted button flow.
+- Donation buttons open PayPal's hosted checkout in a new tab; no PayPal client secret or SDK is stored by this application.
+- The site does not embed third-party payment scripts or payment frames.
